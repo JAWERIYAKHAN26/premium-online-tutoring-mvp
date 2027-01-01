@@ -1,6 +1,60 @@
-# TutorLink – Full-Stack Online Tutoring Platform (MVP)
+# TutorLink — Full-Stack Online Tutoring Platform (MVP)
 
-Premium, mobile-first tutoring marketplace built to the complete SRS v1.1.
+Premium, mobile-first tutoring marketplace built to the complete SRS v1.1. A ready-to-ship MVP with a conversion-focused public site, separate student/tutor/admin flows, WhatsApp-first contact, and a Node.js + SQLite backend.
+
+---
+
+## Preview
+
+### Homepage
+Hero with animated gradient headline, trust badge, stats counters (120+ tutors, 15+ subjects, 800+ sessions), three-step "How it works" section, featured verified tutors, popular subjects, and a gradient CTA banner.
+
+![TutorLink homepage](screenshots/index.png)
+
+### Find Tutors
+Filterable directory by Subject, Level, Mode and City. Each tutor card shows verification, subject tags and direct WhatsApp + profile CTAs.
+
+![Find tutors directory with filters](screenshots/tutors.png)
+
+### Tutor Profile
+Individual tutor page with bio, weekly availability calendar, quick info (rate, response time, students taught) and WhatsApp + booking request actions.
+
+![Tutor profile with availability calendar](screenshots/tutor-profile.png)
+
+### Job Board
+Students post tutoring requirements. Tutors respond via WhatsApp after admin approval.
+
+![Tutoring job board](screenshots/jobs.png)
+
+### Post a Job
+Structured requirement form with subject, level, mode, city, schedule and WhatsApp contact (never shown as plain text).
+
+![Post a tutoring job form](screenshots/post-job.png)
+
+### Dashboard
+Role-aware dashboard — bookings, pending requests, job posts and messages at a glance.
+
+![Student dashboard with bookings and jobs](screenshots/dashboard.png)
+
+### Login & Register
+Glass-morphism auth cards with a student/tutor role toggle on register. Tutor registration unlocks extra profile fields (subjects, WhatsApp, levels, mode, city, bio).
+
+| Login | Register |
+|---|---|
+| ![Login page](screenshots/login.png) | ![Register page with role toggle](screenshots/register.png) |
+
+---
+
+## Design Direction
+
+- **Palette:** Deep navy `#0B0F19` background, elevated surfaces `#121826` / `#161E2E`
+- **Primary:** Indigo `#6366F1` → `#818CF8`
+- **Accent:** Cyan `#22D3EE` (used sparingly for highlights)
+- **Text:** `#F4F7FB` on dark, muted `#94A3B8`
+- **Status:** Success `#34D399`, Warning `#FBBF24`, Danger `#F87171`
+- **Typography:** Plus Jakarta Sans (display) + Inter (body)
+- **Motion:** Floating orbs in hero, fade-up entrances, subtle card lift on hover, gradient shimmer on CTAs
+- Rounded 16 px cards, pill buttons, glass-blur sticky header
 
 ---
 
@@ -70,8 +124,8 @@ npm start
 Server runs at **http://localhost:3001**
 It also serves the frontend, so open:
 
-- Homepage  -> http://localhost:3001/index.html
-- Admin     -> http://localhost:3001/admin/login.html
+- Homepage → http://localhost:3001/index.html
+- Admin    → http://localhost:3001/admin/login.html
 
 ### Alternative: Frontend-only (no backend)
 
@@ -115,7 +169,7 @@ Just open any HTML file in a browser. The site falls back to LocalStorage automa
 | GET | /api/health | Health check |
 
 Protected routes require header:
-Authorization: Bearer <token>
+`Authorization: Bearer <token>`
 
 ---
 
@@ -147,6 +201,15 @@ tutoring-platform/
 │       ├── schema.sql      # SQLite + MySQL/Postgres compatible
 │       ├── init.js         # Creates DB + seeds demo data
 │       └── index.js
+├── screenshots/            # Preview images used in this README
+│   ├── index.png
+│   ├── tutors.png
+│   ├── tutor-profile.png
+│   ├── jobs.png
+│   ├── post-job.png
+│   ├── dashboard.png
+│   ├── login.png
+│   └── register.png
 ├── README.md
 └── WEBSITE_GENERATION_PROMPT.md
 ```
@@ -155,9 +218,9 @@ tutoring-platform/
 
 ## Switching to MySQL / PostgreSQL
 
-1. Use the schema in backend/db/schema.sql
-2. Replace better-sqlite3 with mysql2 or pg
-3. Update backend/db/index.js connection
+1. Use the schema in `backend/db/schema.sql`
+2. Replace `better-sqlite3` with `mysql2` or `pg`
+3. Update `backend/db/index.js` connection
 4. Re-run seed logic against the new DB
 
 ---
@@ -166,7 +229,7 @@ tutoring-platform/
 
 - Passwords hashed with bcrypt
 - JWT tokens expire in 7 days
-- WhatsApp = pure wa.me links (zero cost)
+- WhatsApp = pure `wa.me` links (zero cost)
 - Frontend auto-detects API and falls back to LocalStorage
 - Mobile-first, premium dark UI, smooth motion
 
