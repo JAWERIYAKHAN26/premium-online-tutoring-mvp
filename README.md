@@ -1,115 +1,173 @@
-# Tutorly — Premium Online Tutoring MVP
+# TutorLink – Full-Stack Online Tutoring Platform (MVP)
 
-A minimal-viable-product for **Tutorly**, a premium online tutoring marketplace that connects students with verified subject tutors. Built with **React**, **Vite**, and **Framer Motion**.
+Premium, mobile-first tutoring marketplace built to the complete SRS v1.1.
 
-> *"Find The Right Tutor For Your Learning Journey"*
+---
 
-## Preview
+## What's Included
 
-### Desktop
-![Tutorly desktop view](screenshots/desktop.png)
+| Layer | Technology | Status |
+|-------|------------|--------|
+| **Frontend** | HTML + CSS + Vanilla JS | Complete |
+| **Backend** | Node.js + Express | Complete |
+| **Database** | SQLite (better-sqlite3) | Complete |
+| **Auth** | JWT + bcrypt | Complete |
+| **Production schema** | MySQL / PostgreSQL compatible SQL | Included |
 
-### Mobile
-![Tutorly mobile view](screenshots/mobile.png)
+---
 
-## About
+## Features (all SRS requirements)
 
-Tutorly is a marketplace MVP designed to make finding and booking qualified tutors fast, trustworthy, and premium-feeling. This repository contains the frontend prototype — an agency-styled landing page with a verified-tutor grid and WhatsApp-based contact flow — plus the product spec driving the full build.
+### Public
+- Conversion-focused homepage (hero, stats, how-it-works, featured tutors)
+- Tutor listing with filters (subject, level, mode, city)
+- Tutor profiles + availability calendar
+- WhatsApp click-to-chat (number never shown as plain text)
+- Job board with filters + WhatsApp contact
 
-## Features (Current Prototype)
+### Student
+- Short registration and login
+- Request booking slots
+- Post tutoring requirements (jobs)
+- Dashboard: bookings + own jobs
 
-- Hero section with persuasive copy and primary CTA
-- Navigation bar with brand and quick action
-- **Verified Tutors** grid showcasing tutor name and subject
-- WhatsApp Contact CTA on each tutor card
-- Mobile-first, responsive layout
-- Clean minimal palette and premium typography
+### Tutor
+- Registration goes to Pending until admin approves
+- Set weekly availability
+- Accept / decline booking requests
+- Edit profile
+- Browse jobs and contact via WhatsApp
 
-## Planned Features (Full MVP Roadmap)
+### Admin Panel (/admin)
+- Separate secure login
+- Dashboard stats
+- Approve / reject tutors and jobs
+- Manage subjects, users, bookings
 
-Outlined in `WEBSITE_AI_GENERATION_PROMPT.txt`:
+---
 
-- Student registration / login
-- Tutor registration / login
-- Tutor listings
-- Subject and level filters
-- Detailed tutor profiles
-- WhatsApp contact CTA
-- Availability calendar
-- Booking requests
-- Student tutoring job posts
-- Admin approval dashboard
+## Quick Start (Full Stack)
 
-**Intentionally excluded from MVP scope:** payments, in-app chat, ratings, video classes, native mobile apps.
-
-## Tech Stack
-
-| Layer | Tool |
-|---|---|
-| Framework | React |
-| Build tool | Vite |
-| Animations | Framer Motion |
-| Styling | Vanilla CSS |
-
-## Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (LTS version recommended)
-- npm (comes with Node)
-
-### Install and Run
+### 1. Install backend dependencies
 
 ```bash
-git clone https://github.com/<your-username>/tutorly-mvp.git
-cd tutorly-mvp
+cd backend
 npm install
-npm run dev
 ```
 
-Open the local Vite URL printed in the terminal (usually `http://localhost:5173`).
+### 2. Initialize the database (creates tables + demo data)
+
+```bash
+npm run init-db
+```
+
+### 3. Start the API server
+
+```bash
+npm start
+```
+
+Server runs at **http://localhost:3001**
+It also serves the frontend, so open:
+
+- Homepage  -> http://localhost:3001/index.html
+- Admin     -> http://localhost:3001/admin/login.html
+
+### Alternative: Frontend-only (no backend)
+
+Just open any HTML file in a browser. The site falls back to LocalStorage automatically if the API is unreachable.
+
+---
+
+## Demo Accounts
+
+| Role    | Email                  | Password    |
+|---------|------------------------|-------------|
+| Student | ali@example.com        | student123  |
+| Tutor   | ayesha@example.com     | tutor123    |
+| Admin   | admin@tutorlink.pk     | admin123    |
+
+---
+
+## API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | /api/auth/register | Student or tutor signup |
+| POST | /api/auth/login | Login returns JWT |
+| GET | /api/auth/me | Current user |
+| GET | /api/tutors | List approved tutors (+ filters) |
+| GET | /api/tutors/:id | Tutor profile + availability |
+| PUT | /api/tutors/me | Update own tutor profile |
+| POST | /api/tutors/me/availability | Add availability slot |
+| GET | /api/jobs | List approved jobs |
+| POST | /api/jobs | Post a job (student) |
+| POST | /api/bookings | Request a booking slot |
+| GET | /api/bookings/mine | Own bookings |
+| PATCH | /api/bookings/:id | Accept / decline (tutor) |
+| GET | /api/admin/stats | Dashboard counts |
+| GET/PATCH/DELETE | /api/admin/tutors | Tutor moderation |
+| GET/PATCH/DELETE | /api/admin/jobs | Job moderation |
+| GET | /api/admin/bookings | All bookings |
+| GET/POST/DELETE | /api/admin/subjects | Subject management |
+| GET/DELETE | /api/admin/users | User management |
+| GET | /api/subjects | Public subject list |
+| GET | /api/health | Health check |
+
+Protected routes require header:
+Authorization: Bearer <token>
+
+---
 
 ## Project Structure
 
 ```
-tutorly-mvp/
-├── src/
-│   ├── App.jsx                         # Main app component (nav, hero, tutor grid)
-│   ├── main.jsx                        # React entry point
-│   └── style.css                       # Global styles
-├── screenshots/
-│   ├── desktop.png                     # Desktop preview
-│   └── mobile.png                      # Mobile preview
-├── index.html                          # Vite entry HTML
-├── package.json                        # Dependencies and scripts
-├── WEBSITE_AI_GENERATION_PROMPT.txt    # Product spec and design direction
-└── README.md
+tutoring-platform/
+├── index.html, tutors.html, jobs.html, ...   # Frontend pages
+├── css/styles.css
+├── js/
+│   ├── data.js      # LocalStorage fallback + seed data
+│   ├── api.js       # API client (talks to backend)
+│   └── app.js       # UI logic
+├── admin/
+│   ├── login.html
+│   └── index.html
+├── backend/
+│   ├── package.json
+│   ├── server.js
+│   ├── middleware/auth.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── tutors.js
+│   │   ├── jobs.js
+│   │   ├── bookings.js
+│   │   ├── admin.js
+│   │   └── subjects.js
+│   └── db/
+│       ├── schema.sql      # SQLite + MySQL/Postgres compatible
+│       ├── init.js         # Creates DB + seeds demo data
+│       └── index.js
+├── README.md
+└── WEBSITE_GENERATION_PROMPT.md
 ```
 
-## Design Direction
+---
 
-- **Palette:** minimal (dark button `#111827` on soft background `#f8fafc`)
-- **Typography:** premium and readable
-- **Layout:** mobile-first, responsive grid
-- **Motion:** smooth 3D and calm interactive animations via Framer Motion
-- **Tone:** persuasive, trustworthy, agency-styled
+## Switching to MySQL / PostgreSQL
 
-## Roadmap
+1. Use the schema in backend/db/schema.sql
+2. Replace better-sqlite3 with mysql2 or pg
+3. Update backend/db/index.js connection
+4. Re-run seed logic against the new DB
 
-- [x] Landing page prototype
-- [x] Verified tutors grid
-- [ ] Student / tutor auth
-- [ ] Tutor profile pages
-- [ ] Subject and level filtering
-- [ ] Availability calendar
-- [ ] Booking request flow
-- [ ] Student job-post board
-- [ ] Admin approval dashboard
+---
 
-## Contributing
+## Tech Notes
 
-This is an MVP in active iteration. Feedback, issues, and pull requests are welcome.
+- Passwords hashed with bcrypt
+- JWT tokens expire in 7 days
+- WhatsApp = pure wa.me links (zero cost)
+- Frontend auto-detects API and falls back to LocalStorage
+- Mobile-first, premium dark UI, smooth motion
 
-## License
-
-MIT — feel free to learn from or build on this project.
+Built for the TutorLink MVP. Ready for Phase 2 (payments, ratings, calendar sync).

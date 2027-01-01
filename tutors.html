@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Tutors – TutorLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">TL</span>
+        <span class="logo-text">TutorLink</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="tutors.html" class="nav-link active">Find Tutors</a>
+        <a href="jobs.html" class="nav-link">Job Board</a>
+        <a href="index.html#how" class="nav-link">How it Works</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <h1>Find Your Tutor</h1>
+        <p>Browse verified tutors by subject, level and mode</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar card">
+        <div class="filter-group">
+          <label>Subject</label>
+          <select id="filterSubject">
+            <option value="">All Subjects</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Level</label>
+          <select id="filterLevel">
+            <option value="">All Levels</option>
+            <option value="School">School</option>
+            <option value="College">College</option>
+            <option value="O Level">O Level</option>
+            <option value="A Level">A Level</option>
+            <option value="University">University</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Mode</label>
+          <select id="filterMode">
+            <option value="">Any Mode</option>
+            <option value="Online">Online</option>
+            <option value="In-person">In-person</option>
+            <option value="Both">Both</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>City</label>
+          <select id="filterCity">
+            <option value="">All Cities</option>
+            <option value="Karachi">Karachi</option>
+            <option value="Lahore">Lahore</option>
+            <option value="Islamabad">Islamabad</option>
+            <option value="Rawalpindi">Rawalpindi</option>
+            <option value="Online">Online Only</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="applyFilters">Apply Filters</button>
+      </div>
+
+      <div class="results-meta">
+        <span id="resultsCount">0 tutors found</span>
+      </div>
+
+      <div class="tutor-grid" id="tutorList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 TutorLink. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      populateSubjectFilter();
+      renderTutorList();
+      document.getElementById('applyFilters').addEventListener('click', renderTutorList);
+    });
+  </script>
+</body>
+</html>

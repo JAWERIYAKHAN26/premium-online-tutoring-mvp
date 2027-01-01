@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TutorLink – Find Expert Tutors Instantly</title>
+  <meta name="description" content="Connect with verified tutors for school, college & O/A Levels. Book slots or post your requirements. Direct WhatsApp contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">TL</span>
+        <span class="logo-text">TutorLink</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="tutors.html" class="nav-link">Find Tutors</a>
+        <a href="jobs.html" class="nav-link">Job Board</a>
+        <a href="#how" class="nav-link">How it Works</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-badge animate-fade-up">Trusted by 500+ students</div>
+      <h1 class="hero-title animate-fade-up delay-1">
+        Find the perfect tutor.<br />
+        <span class="gradient-text">Book in minutes.</span>
+      </h1>
+      <p class="hero-sub animate-fade-up delay-2">
+        Verified tutors for school, college & O/A Levels. 
+        Browse profiles, check availability, book a slot or post your requirement — then chat directly on WhatsApp.
+      </p>
+      <div class="hero-ctas animate-fade-up delay-3">
+        <a href="tutors.html" class="btn btn-primary btn-lg">
+          Browse Tutors
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="jobs.html" class="btn btn-secondary btn-lg">Post a Requirement</a>
+      </div>
+      <div class="hero-stats animate-fade-up delay-4">
+        <div class="stat">
+          <span class="stat-num" data-count="120">0</span>+
+          <span class="stat-label">Verified Tutors</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="15">0</span>+
+          <span class="stat-label">Subjects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="800">0</span>+
+          <span class="stat-label">Sessions Booked</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">How TutorLink works</h2>
+        <p class="section-sub">Three simple steps to start learning</p>
+      </div>
+      <div class="steps">
+        <div class="step card">
+          <div class="step-num">01</div>
+          <h3>Find or Post</h3>
+          <p>Browse verified tutors by subject & level, or post your tutoring requirement on the job board.</p>
+        </div>
+        <div class="step card">
+          <div class="step-num">02</div>
+          <h3>Book or Contact</h3>
+          <p>Check a tutor’s availability calendar and request a slot, or open WhatsApp chat with one click.</p>
+        </div>
+        <div class="step card">
+          <div class="step-num">03</div>
+          <h3>Start Learning</h3>
+          <p>Tutor accepts the booking. You meet online or in-person. No middleman, no extra fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Tutors -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header flex-between">
+        <div>
+          <h2 class="section-title">Featured Tutors</h2>
+          <p class="section-sub">Hand-picked and verified experts</p>
+        </div>
+        <a href="tutors.html" class="btn btn-ghost">View all →</a>
+      </div>
+      <div class="tutor-grid" id="featuredTutors">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Subjects -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Popular Subjects</h2>
+        <p class="section-sub">From school basics to advanced levels</p>
+      </div>
+      <div class="subject-pills" id="subjectPills">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>Ready to find your tutor?</h2>
+        <p>Join hundreds of students already learning smarter with TutorLink.</p>
+        <div class="cta-buttons">
+          <a href="register.html?role=student" class="btn btn-white btn-lg">Sign up as Student</a>
+          <a href="register.html?role=tutor" class="btn btn-outline-white btn-lg">Become a Tutor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark">TL</span>
+            <span class="logo-text">TutorLink</span>
+          </a>
+          <p>Connecting students with verified tutors through simple discovery and direct WhatsApp contact.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <a href="tutors.html">Find Tutors</a>
+          <a href="jobs.html">Job Board</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <a href="https://wa.me/923001234567" target="_blank" rel="noopener">WhatsApp Support</a>
+          <a href="mailto:hello@tutorlink.pk">Email Us</a>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 TutorLink. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Homepage specific
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFeaturedTutors();
+      renderSubjectPills();
+      animateCounters();
+    });
+  </script>
+</body>
+</html>

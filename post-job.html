@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post a Job – TutorLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">TL</span>
+        <span class="logo-text">TutorLink</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="tutors.html" class="nav-link">Find Tutors</a>
+        <a href="jobs.html" class="nav-link">Job Board</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container narrow">
+      <div class="page-header">
+        <h1>Post a Tutoring Requirement</h1>
+        <p>Describe what you need. Tutors will contact you on WhatsApp after admin approval.</p>
+      </div>
+
+      <form id="postJobForm" class="card form-card">
+        <div class="form-group">
+          <label for="jobSubject">Subject *</label>
+          <input type="text" id="jobSubject" required placeholder="e.g. Mathematics" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jobLevel">Level *</label>
+            <select id="jobLevel" required>
+              <option value="">Select level</option>
+              <option value="School">School</option>
+              <option value="College">College</option>
+              <option value="O Level">O Level</option>
+              <option value="A Level">A Level</option>
+              <option value="University">University</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jobMode">Mode *</label>
+            <select id="jobMode" required>
+              <option value="Online">Online</option>
+              <option value="In-person">In-person</option>
+              <option value="Both">Both</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="jobCity">City / Area</label>
+          <input type="text" id="jobCity" placeholder="Karachi / DHA / Online" />
+        </div>
+        <div class="form-group">
+          <label for="jobSchedule">Preferred Schedule</label>
+          <input type="text" id="jobSchedule" placeholder="e.g. Weekday evenings, weekends" />
+        </div>
+        <div class="form-group">
+          <label for="jobDesc">Short Description *</label>
+          <textarea id="jobDesc" rows="4" required placeholder="What do you need help with? Any specific topics or goals?"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="jobWhatsapp">Your WhatsApp Number *</label>
+          <input type="tel" id="jobWhatsapp" required placeholder="03xxxxxxxxx" />
+          <small>Used only for the contact button. Never shown as plain text.</small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit Job Post</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 TutorLink. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('postJobForm').addEventListener('submit', handlePostJob);
+    });
+  </script>
+</body>
+</html>
