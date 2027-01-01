@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – TutorLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <span class="logo-mark">TL</span>
+        <span class="logo-text">TutorLink Admin</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link active">Dashboard</a>
+        <button class="btn btn-ghost btn-sm" id="adminLogout">Logout</button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage tutors, jobs, users and bookings</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" id="adminStats">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="pending-tutors">Pending Tutors</button>
+        <button class="tab-btn" data-tab="pending-jobs">Pending Jobs</button>
+        <button class="tab-btn" data-tab="all-tutors">All Tutors</button>
+        <button class="tab-btn" data-tab="all-jobs">All Jobs</button>
+        <button class="tab-btn" data-tab="bookings">Bookings</button>
+        <button class="tab-btn" data-tab="subjects">Subjects</button>
+        <button class="tab-btn" data-tab="users">Users</button>
+      </div>
+
+      <div class="admin-panels">
+        <div class="admin-panel active" id="panel-pending-tutors"></div>
+        <div class="admin-panel" id="panel-pending-jobs"></div>
+        <div class="admin-panel" id="panel-all-tutors"></div>
+        <div class="admin-panel" id="panel-all-jobs"></div>
+        <div class="admin-panel" id="panel-bookings"></div>
+        <div class="admin-panel" id="panel-subjects"></div>
+        <div class="admin-panel" id="panel-users"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!isAdminLoggedIn()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      renderAdminDashboard();
+      document.getElementById('adminLogout').addEventListener('click', adminLogout);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
